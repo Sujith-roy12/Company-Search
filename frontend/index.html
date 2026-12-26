@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FileSure — Indian Company Registry Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #f6f3ec;
+            --surface: #ffffff;
+            --surface-warm: #fbfaf7;
+            --ink-deep: #0c2629;
+            --ink-mid: #14393e;
+            --ink-soft: #1d4d53;
+            --brass: #d4962a;
+            --brass-bright: #f0bc58;
+            --brass-soft: #fdf6e7;
+            --brass-border: #edd39c;
+
+            --text: #132022;
+            --text-secondary: #4a5d60;
+            --text-muted: #6c7f82;
+            --border: #e4dfd4;
+            --border-strong: #cfc7b8;
+
+            --active-bg: #e9f7f0;
+            --active-text: #0f6b47;
+            --active-border: #a7e0c5;
+
+            --amalg-bg: #eef2ff;
+            --amalg-text: #3b49b8;
+            --amalg-border: #c5cef7;
+
+            --liq-bg: #fef6e4;
+            --liq-text: #a15c07;
+            --liq-border: #f5d48e;
+
+            --strike-bg: #fdecef;
+            --strike-text: #b4233c;
+            --strike-border: #f5bcc6;
+
+            --font-display: "Fraunces", Georgia, serif;
+            --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 2px 6px rgba(12, 38, 41, 0.05);
+            --shadow-md: 0 10px 30px rgba(12, 38, 41, 0.08);
+            --shadow-float: 0 18px 44px rgba(12, 38, 41, 0.18);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 2.5px solid var(--brass);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Top Bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(12, 38, 41, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 13px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .brand-seal {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--brass-bright) 0%, var(--brass) 100%);
+            color: var(--ink-deep);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.04em;
+            box-shadow: 0 4px 12px rgba(212, 150, 42, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-name span {
+            color: var(--brass-bright);
+        }
+
+        .brand-tag {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+        }
+
+        .conn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            white-space: nowrap;
+        }
+
+        .conn-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+        }
+
+        .conn-pill.preview .conn-dot {
+            background: var(--brass-bright);
+            box-shadow: 0 0 8px rgba(240, 188, 88, 0.7);
+        }
+
+        .conn-pill.error .conn-dot {
+            background: #fb7185;
+            box-shadow: 0 0 8px rgba(251, 113, 133, 0.7);
+        }
+
+        /* Architectural Hero */
+        .hero {
+            position: relative;
+            background:
+                radial-gradient(680px 340px at 88% 0%, rgba(212, 150, 42, 0.18), transparent 65%),
+                radial-gradient(520px 300px at 8% 100%, rgba(34, 158, 152, 0.18), transparent 70%),
+                linear-gradient(155deg, var(--ink-deep) 0%, var(--ink-mid) 100%);
+            color: #ffffff;
+            padding: 32px 0 62px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .hero .wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--brass-bright);
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            margin: 0 0 10px;
+            font-family: var(--font-display);
+            font-size: clamp(28px, 4.4vw, 44px);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            max-width: 26ch;
+        }
+
+        .hero-sub {
+            margin: 0 0 22px;
+            font-size: 15.5px;
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 60ch;
+        }
+
+        .capability-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cap-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .cap-badge strong {
+            color: var(--brass-bright);
+            font-weight: 700;
+        }
+
+        /* Elevated Overlapping Search Console */
+        .console-wrap {
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-console {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px 16px;
+            box-shadow: var(--shadow-float);
+        }
+
+        .search-form {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-warm);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 6px 6px 6px 16px;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        .search-form:focus-within {
+            background: var(--surface);
+            border-color: var(--ink-mid);
+            box-shadow: 0 0 0 4px rgba(20, 57, 62, 0.11);
+        }
+
+        .search-form::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: -1.5px;
+            height: 2.5px;
+            background: linear-gradient(90deg, transparent, var(--brass), transparent);
+            opacity: 0;
+            transform: scaleX(0.3);
+            transition: opacity 0.15s ease;
+        }
+
+        .search-form.busy::after {
+            opacity: 1;
+            animation: pulseBar 0.85s ease-in-out infinite;
+        }
+
+        @keyframes pulseBar {
+
+            0%,
+            100% {
+                transform: translateX(-25%) scaleX(0.35);
+            }
+
+            50% {
+                transform: translateX(25%) scaleX(0.55);
+            }
+        }
+
+        .search-icon {
+            color: var(--ink-mid);
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 4px;
+            color: var(--text);
+        }
+
+        .search-input::placeholder {
+            color: #8b9a9d;
+            font-weight: 400;
+        }
+
+        .kbd-hint {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 3px 7px;
+            user-select: none;
+        }
+
+        .clear-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--border);
+            color: var(--text);
+            font-size: 19px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .clear-btn:hover {
+            background: var(--border-strong);
+        }
+
+        .search-submit {
+            height: 44px;
+            padding: 0 20px;
+            border-radius: var(--radius-sm);
+            border: 0;
+            background: var(--ink-deep);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.15s ease, transform 0.1s ease;
+            flex-shrink: 0;
+        }
+
+        .search-submit:hover {
+            background: var(--ink-soft);
+        }
+
+        .search-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Guided Example Cards */
+        .examples-section {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .examples-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 9px;
+        }
+
+        .ex-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .ex-card {
+            text-align: left;
+            background: var(--surface-warm);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            transition: all 0.15s ease;
+            min-width: 0;
+        }
+
+        .ex-card:hover {
+            background: var(--brass-soft);
+            border-color: var(--brass-border);
+            transform: translateY(-1px);
+        }
+
+        .ex-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink-mid);
+            margin-bottom: 3px;
+        }
+
+        .ex-query {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .long-banner {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--liq-bg);
+            border: 1px solid var(--liq-border);
+            color: var(--liq-text);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* Main Workspace */
+        .workspace {
+            padding: 22px 0 84px;
+        }
+
+        .recent-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .recent-chip {
+            text-decoration: none;
+            color: var(--ink-deep);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-weight: 600;
+            font-size: 12.5px;
+            transition: border-color 0.15s ease;
+        }
+
+        .recent-chip:hover {
+            border-color: var(--brass);
+            color: var(--ink-mid);
+        }
+
+        /* Filter & Sort Toolbar */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 13px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .select-box {
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--surface-warm);
+            color: var(--text);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .status-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .pill:hover {
+            border-color: var(--ink-mid);
+            color: var(--ink-deep);
+        }
+
+        .pill[aria-pressed="true"] {
+            background: var(--ink-deep);
+            color: #ffffff;
+            border-color: var(--ink-deep);
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reset-link {
+            border: 0;
+            background: transparent;
+            color: var(--ink-mid);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: underline;
+            padding: 6px 4px;
+        }
+
+        /* Summary Header */
+        .summary-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .summary-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .summary-hint {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Company Cards */
+        .results-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--strike-text);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+            animation: fadeUp 0.22s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card.st-active {
+            border-left-color: var(--active-text);
+        }
+
+        .card.st-amalg {
+            border-left-color: var(--amalg-text);
+        }
+
+        .card.st-liq {
+            border-left-color: var(--brass);
+        }
+
+        .card:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .card-title-col {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .card-name {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .card-name a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .card-name a::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        .card:hover .card-name a {
+            color: var(--ink-mid);
+        }
+
+        mark {
+            background: #fae4b1;
+            color: var(--ink-deep);
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        .sub-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 7px;
+        }
+
+        .former-pill {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
+        .former-pill.matched {
+            background: var(--brass-soft);
+            border-color: var(--brass-border);
+            color: #7d4e04;
+            font-weight: 600;
+        }
+
+        .reason-pill {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ink-mid);
+            background: #e8f3f4;
+            border: 1px solid #bfdadb;
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-active {
+            background: var(--active-bg);
+            color: var(--active-text);
+            border-color: var(--active-border);
+        }
+
+        .status-amalg {
+            background: var(--amalg-bg);
+            color: var(--amalg-text);
+            border-color: var(--amalg-border);
+        }
+
+        .status-liq {
+            background: var(--liq-bg);
+            color: var(--liq-text);
+            border-color: var(--liq-border);
+        }
+
+        .status-strike {
+            background: var(--strike-bg);
+            color: var(--strike-text);
+            border-color: var(--strike-border);
+        }
+
+        /* Metadata Grid + Card Controls */
+        .card-bottom {
+            margin-top: 14px;
+            padding-top: 13px;
+            border-top: 1px solid var(--bg);
+            display: grid;
+            grid-template-columns: 1.9fr 1fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .fact-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .fact-val {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cin-mono {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-deep);
+            letter-spacing: 0.015em;
+        }
+
+        .card-actions {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mini-btn {
+            height: 32px;
+            padding: 0 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-warm);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.14s ease;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--ink-mid);
+            color: var(--ink-deep);
+            background: var(--surface);
+        }
+
+        .mini-btn.selected {
+            background: var(--ink-deep);
+            color: #ffffff;
+            border-color: var(--ink-deep);
+        }
+
+        /* Empty / Error Panels */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 26px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel h2 {
+            margin: 0 0 8px;
+            font-family: var(--font-display);
+            font-size: 22px;
+        }
+
+        .panel p {
+            margin: 0 auto 20px;
+            max-width: 52ch;
+            color: var(--text-secondary);
+            font-size: 14.5px;
+        }
+
+        .panel-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .btn-primary {
+            height: 42px;
+            padding: 0 18px;
+            border-radius: var(--radius-sm);
+            border: 0;
+            background: var(--ink-deep);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: var(--ink-soft);
+        }
+
+        .btn-outline {
+            height: 42px;
+            padding: 0 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--ink-mid);
+            background: var(--surface-warm);
+        }
+
+        .empty-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: var(--brass-soft);
+            border: 1px solid var(--brass-border);
+            color: var(--ink-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .guide-wrap {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px dashed var(--border);
+            text-align: left;
+        }
+
+        .guide-heading {
+            margin: 0 0 14px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .guide-card {
+            background: var(--surface-warm);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .guide-step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--ink-deep);
+            color: var(--brass-bright);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .guide-card h3 {
+            margin: 0;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .guide-card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+            max-width: none;
+        }
+
+        .guide-try {
+            margin-top: auto;
+            align-self: flex-start;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--ink-deep);
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+
+        .guide-try:hover {
+            background: var(--brass-soft);
+            border-color: var(--brass);
+        }
+
+        /* Loading Skeletons */
+        .skel {
+            height: 112px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: linear-gradient(90deg, #ffffff 25%, #f0ece3 50%, #ffffff 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from {
+                background-position: 200% 0;
+            }
+
+            to {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Company Dossier Page (#/company/<CIN>) */
+        #companyView {
+            padding: 28px 0 80px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink-mid);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 18px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .dossier-hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 26px 28px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+
+        .dossier-title {
+            margin: 0 0 10px;
+            font-family: var(--font-display);
+            font-size: clamp(24px, 4vw, 34px);
+            line-height: 1.18;
+        }
+
+        .status-advisory {
+            margin: 12px 0 20px;
+            padding: 12px 15px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border-left: 3px solid var(--ink-mid);
+            font-size: 14px;
+            color: var(--text-secondary);
+            max-width: 68ch;
+        }
+
+        .dossier-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dossier-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+
+        .dossier-box h2 {
+            margin: 0 0 4px;
+            font-family: var(--font-display);
+            font-size: 20px;
+        }
+
+        .dossier-box>p {
+            margin: 0 0 16px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .record-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin: 16px 0 0;
+        }
+
+        .record-grid dt {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .record-grid dd {
+            margin: 4px 0 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        /* Interactive 6-Part CIN Decoder */
+        .decoder-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .cin-seg {
+            background: var(--surface-warm);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--ink-mid);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+        }
+
+        .cin-seg:nth-child(even) {
+            border-top-color: var(--brass);
+        }
+
+        .cin-seg code {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--ink-deep);
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .cin-seg small {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .cin-seg strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+
+        /* Floating Compare Tray & Modal */
+        .compare-tray {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            z-index: 45;
+            background: var(--ink-deep);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 9px 12px 9px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-float);
+            max-width: calc(100vw - 24px);
+        }
+
+        .compare-tray span {
+            font-size: 13.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .tray-btn {
+            height: 34px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 0;
+            background: var(--brass-bright);
+            color: var(--ink-deep);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .tray-clear {
+            border: 0;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 4px 6px;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 38, 41, 0.56);
+            backdrop-filter: blur(3px);
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .compare-modal {
+            width: 100%;
+            max-width: 860px;
+            max-height: 86vh;
+            overflow: auto;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-float);
+            padding: 22px 24px;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .modal-head h2 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 22px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .compare-table th {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            width: 150px;
+            background: var(--surface-warm);
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            background: var(--ink-deep);
+            color: var(--brass-bright);
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: var(--shadow-float);
+            z-index: 90;
+            white-space: nowrap;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 20px 0 34px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        /* Tablet Breakpoint */
+        @media (max-width: 900px) {
+            .ex-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .card-bottom {
+                grid-template-columns: 1.6fr 1fr 1fr;
+            }
+
+            .card-actions {
+                grid-column: 1 / -1;
+                justify-content: flex-end;
+                padding-top: 6px;
+                border-top: 1px dashed var(--border);
+            }
+
+            .decoder-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* Mobile Breakpoint */
+        @media (max-width: 600px) {
+            .wrap {
+                padding: 0 14px;
+            }
+
+            .brand-tag {
+                display: none;
+            }
+
+            .hero {
+                padding: 26px 0 54px;
+            }
+
+            .hero-sub {
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+
+            .capability-strip {
+                gap: 6px;
+            }
+
+            .cap-badge {
+                font-size: 11.5px;
+                padding: 5px 10px;
+            }
+
+            .search-console {
+                padding: 14px;
+                border-radius: var(--radius-md);
+            }
+
+            .search-form {
+                padding: 5px 5px 5px 12px;
+                gap: 6px;
+            }
+
+            .search-icon,
+            .kbd-hint {
+                display: none;
+            }
+
+            .search-input {
+                font-size: 15px;
+            }
+
+            .search-submit {
+                padding: 0 14px;
+                height: 42px;
+            }
+
+            .ex-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                padding: 12px;
+            }
+
+            .toolbar-left {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+
+            .select-box {
+                width: 100%;
+                height: 42px;
+            }
+
+            .status-pills {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .toolbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card-top {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .card-bottom {
+                grid-template-columns: 1fr 1fr;
+                gap: 11px;
+            }
+
+            .card-bottom>div:first-child {
+                grid-column: 1 / -1;
+            }
+
+            .card-actions {
+                grid-column: 1 / -1;
+                justify-content: stretch;
+            }
+
+            .mini-btn {
+                flex: 1;
+                height: 36px;
+            }
+
+            .dossier-hero,
+            .dossier-box {
+                padding: 18px 16px;
+            }
+
+            .record-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .decoder-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dossier-actions .btn-primary,
+            .dossier-actions .btn-outline {
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="#top" id="brandHome">
+                <span class="brand-seal" aria-hidden="true">fs</span>
+                <span class="brand-text">
+                    <span class="brand-name">file<span>sure</span></span>
+                    <span class="brand-tag">Indian Company Registry</span>
+                </span>
+            </a>
+            <span class="conn-pill" id="connPill" role="status">
+                <span class="conn-dot" aria-hidden="true"></span>
+                <span id="connLabel">Connecting…</span>
+            </span>
+        </div>
+    </header>
+
+    <!-- Search View -->
+    <div id="searchView">
+        <section class="hero" id="top">
+            <div class="wrap">
+                <div class="hero-eyebrow">Built for CAs, Lawyers &amp; Business Owners</div>
+                <h1 class="hero-title">Find the exact company, even when the spelling isn't</h1>
+                <p class="hero-sub">
+                    Search across current names, former names, and 21-character CINs. Compare lookalike companies side
+                    by side before filing.
+                </p>
+                <div class="capability-strip">
+                    <span class="cap-badge"><strong>1.</strong> Typo-tolerant names</span>
+                    <span class="cap-badge"><strong>2.</strong> Former name lookup</span>
+                    <span class="cap-badge"><strong>3.</strong> Full &amp; partial CINs</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap console-wrap">
+            <div class="search-console">
+                <form class="search-form" id="searchForm" role="search">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7.5" />
+                            <path d="m20.5 20.5-4.2-4.2" />
+                        </svg>
+                    </span>
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="Type company name, old name, or CIN (e.g. Everline Foods, 100137)…"
+                        autocomplete="off" spellcheck="false" enterkeyhint="search"
+                        aria-label="Search companies by name, old name, or CIN" />
+                    <span class="kbd-hint" aria-hidden="true">/</span>
+                    <button type="button" id="clearBtn" class="clear-btn" aria-label="Clear search" hidden>×</button>
+                    <button type="submit" class="search-submit">Search</button>
+                </form>
+
+                <div class="long-banner" id="longBanner" role="status" hidden>
+                    <span>Your input was over 120 characters, so we searched the first 120 characters.</span>
+                    <button type="button" class="mini-btn" id="trimBtn">Trim text</button>
+                </div>
+
+                <div class="examples-section" id="examplesBox">
+                    <div class="examples-label">New here? Try a tricky search</div>
+                    <div class="ex-grid">
+                        <button type="button" class="ex-card" data-q="Sahyadria Helthcare">
+                            <span class="ex-tag">Misspelled</span>
+                            <span class="ex-query">Sahyadria Helthcare</span>
+                        </button>
+                        <button type="button" class="ex-card" data-q="Everline Foods Pvt Ltd">
+                            <span class="ex-tag">Former Name</span>
+                            <span class="ex-query">Everline Foods Pvt Ltd</span>
+                        </button>
+                        <button type="button" class="ex-card" data-q="U26441RJ1988PLC100173">
+                            <span class="ex-tag">CIN Digit Swap</span>
+                            <span class="ex-query">U26441RJ1988PLC100173</span>
+                        </button>
+                        <button type="button" class="ex-card" data-q="Aarohan Agro">
+                            <span class="ex-tag">Same Name</span>
+                            <span class="ex-query">Aarohan Agro</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="wrap workspace">
+            <nav class="recent-bar" id="recentBar" aria-label="Recently viewed companies" hidden></nav>
+
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <select id="stateFilter" class="select-box" aria-label="Filter by state">
+                        <option value="">All States</option>
+                    </select>
+                    <div class="status-pills" id="statusPills" role="group" aria-label="Filter by status"></div>
+                </div>
+                <div class="toolbar-right">
+                    <select id="sortSelect" class="select-box" aria-label="Sort results">
+                        <option value="relevance">Sort: Best match</option>
+                        <option value="newest">Sort: Newest first</option>
+                        <option value="capital">Sort: Highest capital</option>
+                    </select>
+                    <button type="button" class="reset-link" id="resetBtn" hidden>Reset</button>
+                </div>
+            </div>
+
+            <div class="summary-row" aria-live="polite">
+                <h2 class="summary-title" id="resultCount">Loading registry…</h2>
+                <p class="summary-hint" id="resultHint"></p>
+            </div>
+
+            <div id="resultsContainer" class="results-list"></div>
+        </main>
+    </div>
+
+    <!-- Company Dossier View (#/company/<CIN>) -->
+    <main class="wrap" id="companyView" hidden></main>
+
+    <!-- Floating Compare Tray -->
+    <div class="compare-tray" id="compareTray" hidden>
+        <span id="compareCount">2 selected</span>
+        <button type="button" class="tray-btn" id="openCompareBtn">Compare side by side</button>
+        <button type="button" class="tray-clear" id="clearCompareBtn">Clear</button>
+    </div>
+
+    <!-- Compare Modal -->
+    <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-label="Compare companies" hidden>
+        <div class="compare-modal">
+            <div class="modal-head">
+                <h2>Side-by-side comparison</h2>
+                <button type="button" class="mini-btn" id="closeCompareBtn">Close</button>
+            </div>
+            <div id="compareTableWrap"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="wrap">Verify critical filing details against official MCA master data before signing or executing
+            agreements.</div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script>
+        /* Real sample rows from companies.csv used only when FastAPI /api is unreachable (e.g. standalone preview) */
+        const PREVIEW_SAMPLE = [
+            { company_number: "U26441RJ1988PLC100137", name: "Bluepeak Infra India Limited", old_name: null, state: "Rajasthan", incorporated: "1988-03-18", status: "Active", paid_up_capital_inr: 1500000, paid_up_capital_formatted: "₹15.00 L" },
+            { company_number: "U91543WB1991PTC100411", name: "Quillon Agro India Private Limited", old_name: "Everline Foods Pvt Ltd", state: "West Bengal", incorporated: "1991-10-04", status: "Active", paid_up_capital_inr: 47400000, paid_up_capital_formatted: "₹4.74 Cr" },
+            { company_number: "U16488TG1997PTC100685", name: "Manthan Logistics Private Limited", old_name: "Harbourly Electricals Private Limited", state: "Telangana", incorporated: "1997-10-23", status: "Active", paid_up_capital_inr: 42900000, paid_up_capital_formatted: "₹4.29 Cr" },
+            { company_number: "U62177TG1996PTC124660", name: "Aarohan Agro Private Limited", old_name: null, state: "Telangana", incorporated: "1996-08-06", status: "Amalgamated", paid_up_capital_inr: 9400000, paid_up_capital_formatted: "₹94.00 L" },
+            { company_number: "U67246MH2007PTC135483", name: "Aarohan Agro Private Limited", old_name: null, state: "Maharashtra", incorporated: "2007-06-20", status: "Active", paid_up_capital_inr: 13900000, paid_up_capital_formatted: "₹1.39 Cr" },
+            { company_number: "U17981RJ2009PTC100822", name: "Sahyadriya Healthcare Private Limited", old_name: null, state: "Rajasthan", incorporated: "2009-04-28", status: "Amalgamated", paid_up_capital_inr: 34000000, paid_up_capital_formatted: "₹3.40 Cr" },
+            { company_number: "U29020RJ1998PTC111234", name: "Sahyadriya Healthcare Private Limited", old_name: null, state: "Rajasthan", incorporated: "1998-09-09", status: "Under Liquidation", paid_up_capital_inr: 45900000, paid_up_capital_formatted: "₹4.59 Cr" },
+            { company_number: "U75355DL2019PLC103562", name: "Girnar Infra (India) Limited", old_name: null, state: "Delhi", incorporated: "2019-04-01", status: "Active", paid_up_capital_inr: 34200000, paid_up_capital_formatted: "₹3.42 Cr" },
+            { company_number: "U63241UP2023PTC100000", name: "Chandika Textiles Private Limited", old_name: null, state: "Uttar Pradesh", incorporated: "2023-07-22", status: "Strike Off", paid_up_capital_inr: 14200000, paid_up_capital_formatted: "₹1.42 Cr" },
+            { company_number: "U39395MH1999PTC101781", name: "Chandika Textiles India Private Limited", old_name: null, state: "Maharashtra", incorporated: "1999-12-16", status: "Active", paid_up_capital_inr: 10700000, paid_up_capital_formatted: "₹1.07 Cr" },
+            { company_number: "U78052DL2020PTC108494", name: "Bluepeak Electricals Private Limited", old_name: null, state: "Delhi", incorporated: "2020-03-23", status: "Active", paid_up_capital_inr: 18400000, paid_up_capital_formatted: "₹1.84 Cr" },
+            { company_number: "U41446RJ1996PTC110823", name: "Bluepeak Electricals Private Limited", old_name: null, state: "Rajasthan", incorporated: "1996-11-06", status: "Amalgamated", paid_up_capital_inr: 32900000, paid_up_capital_formatted: "₹3.29 Cr" },
+            { company_number: "U86586MH2014PLC102740", name: "Vasundhra Packaging Limited", old_name: "Udayan Healthcare Limited", state: "Maharashtra", incorporated: "2014-05-09", status: "Under Liquidation", paid_up_capital_inr: 19400000, paid_up_capital_formatted: "₹1.94 Cr" },
+            { company_number: "U99973WB1988PLC103699", name: "Rangoliya Trading Limited", old_name: "Udayan Electricals Limited", state: "West Bengal", incorporated: "1988-10-25", status: "Under Liquidation", paid_up_capital_inr: 19600000, paid_up_capital_formatted: "₹1.96 Cr" },
+            { company_number: "U82246UP1986PTC110960", name: "Chandika Infra Private Limited", old_name: "Vasundhra Trading Private Limited", state: "Uttar Pradesh", incorporated: "1986-11-10", status: "Amalgamated", paid_up_capital_inr: 35400000, paid_up_capital_formatted: "₹3.54 Cr" },
+            { company_number: "U63583TN2003PTC100274", name: "Kaveriya Trading India Private Limited", old_name: null, state: "Tamil Nadu", incorporated: "2003-11-25", status: "Strike Off", paid_up_capital_inr: 10200000, paid_up_capital_formatted: "₹1.02 Cr" },
+            { company_number: "U77625KA1992PTC100548", name: "Parvatiya Trading Private Limited", old_name: null, state: "Karnataka", incorporated: "1992-08-08", status: "Active", paid_up_capital_inr: 46700000, paid_up_capital_formatted: "₹4.67 Cr" },
+            { company_number: "U33447KL1989PTC101507", name: "Bluepeak Software India Private Limited", old_name: null, state: "Kerala", incorporated: "1989-04-20", status: "Active", paid_up_capital_inr: 44600000, paid_up_capital_formatted: "₹4.46 Cr" },
+            { company_number: "U98362GJ2011PTC102877", name: "Zephyrus Electricals Private Limited", old_name: null, state: "Gujarat", incorporated: "2011-11-11", status: "Active", paid_up_capital_inr: 47000000, paid_up_capital_formatted: "₹4.70 Cr" }
+        ];
+
+        const CIN_STATES = { AN: "Andaman & Nicobar", AP: "Andhra Pradesh", AR: "Arunachal Pradesh", AS: "Assam", BR: "Bihar", CH: "Chandigarh", CT: "Chhattisgarh", CG: "Chhattisgarh", DL: "Delhi", GA: "Goa", GJ: "Gujarat", HR: "Haryana", HP: "Himachal Pradesh", JK: "Jammu & Kashmir", JH: "Jharkhand", KA: "Karnataka", KL: "Kerala", LA: "Ladakh", MP: "Madhya Pradesh", MH: "Maharashtra", MN: "Manipur", ML: "Meghalaya", MZ: "Mizoram", NL: "Nagaland", OR: "Odisha", OD: "Odisha", PY: "Puducherry", PB: "Punjab", RJ: "Rajasthan", SK: "Sikkim", TN: "Tamil Nadu", TG: "Telangana", TS: "Telangana", TR: "Tripura", UP: "Uttar Pradesh", UR: "Uttarakhand", UK: "Uttarakhand", WB: "West Bengal" };
+        const CIN_TYPES = { PLC: "Public Limited", PTC: "Private Limited", OPC: "One Person Company", GOI: "Central Govt. Company", SGC: "State Govt. Company", FLC: "Foreign Public Subsidiary", FTC: "Foreign Private Subsidiary", NPL: "Not-for-Profit (Sec 8)" };
+
+        const $ = id => document.getElementById(id);
+        const state = {
+            q: "",
+            st: "",
+            status: "",
+            sort: "relevance",
+            liveApi: false,
+            results: [],
+            lastData: null,
+            compareMap: new Map(),
+            currentCompany: null,
+            scrollPos: 0,
+            fromList: false,
+            seq: 0,
+            timer: null,
+        };
+
+        const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        function fmtDate(iso) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+            return m ? `${+m[3]} ${MONTHS[+m[2] - 1] || m[2]} ${m[1]}` : (iso || "—");
+        }
+
+        function statusMeta(s) {
+            const t = (s || "").toLowerCase();
+            if (t === "active") return { badge: "status-active", card: "st-active", note: "Registered as active and legally able to transact. Confirm recent annual filings before executing contracts." };
+            if (t === "amalgamated") return { badge: "status-amalg", card: "st-amalg", note: "Merged into another legal entity. Verify the transferee company before invoicing or signing agreements." };
+            if (t.includes("liquidation")) return { badge: "status-liq", card: "st-liq", note: "Currently undergoing liquidation. Assets are controlled by a liquidator — consult legal counsel before dealing." };
+            return { badge: "status-strike", card: "", note: "Struck off or under removal from the RoC register. Do not execute new agreements without verifying restoration." };
+        }
+
+        function highlight(text) {
+            const skip = new Set(["pvt", "private", "ltd", "limited", "india", "the", "and"]);
+            const words = state.q.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && !skip.has(w));
+            if (!words.length) return esc(text);
+            const re = new RegExp(`(${words.join("|")})`, "gi");
+            return String(text ?? "").split(re).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            $("toast").textContent = msg;
+            $("toast").hidden = false;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { $("toast").hidden = true; }, 2100);
+        }
+
+        async function copyText(text, label) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(`${label} copied`);
+                return;
+            } catch { }
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); showToast(`${label} copied`); }
+            catch { showToast("Could not copy"); }
+            ta.remove();
+        }
+
+        /* Recently viewed */
+        function getRecent() {
+            try { return JSON.parse(localStorage.getItem("fs_recent_v2")) || []; } catch { return []; }
+        }
+        function saveRecent(c) {
+            const next = [{ name: c.name, company_number: c.company_number }, ...getRecent().filter(r => r.company_number !== c.company_number)].slice(0, 4);
+            try { localStorage.setItem("fs_recent_v2", JSON.stringify(next)); } catch { }
+        }
+        function renderRecent() {
+            const list = getRecent();
+            $("recentBar").hidden = !list.length || Boolean(state.q);
+            $("recentBar").innerHTML = `<span>Recently viewed:</span>` + list.map(c =>
+                `<a class="recent-chip" href="#/company/${encodeURIComponent(c.company_number)}">${esc(c.name)}</a>`
+            ).join("");
+        }
+
+        /* Client-side fallback search (only used if FastAPI /api is unreachable) */
+        const STOP = new Set(["pvt", "ltd", "private", "limited", "india"]);
+        const normStr = s => (s || "").toLowerCase().slice(0, 120).replace(/&/g, " and ").replace(/[^a-z0-9\s]/g, " ").replace(/\bprivate\b/g, "pvt").replace(/\blimited\b/g, "ltd").replace(/\s+/g, " ").trim();
+        const coreStr = n => { const t = n.split(" ").filter(w => w && !STOP.has(w)); return t.length ? t.join(" ") : n; };
+        function dlDist(a, b) {
+            const m = a.length, n = b.length;
+            const d = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+            for (let i = 0; i <= m; i++) d[i][0] = i;
+            for (let j = 0; j <= n; j++) d[0][j] = j;
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+                    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+                }
+            }
+            return d[m][n];
+        }
+        function previewSearch(q, st, status) {
+            const raw = (q || "").trim();
+            const truncated = raw.length > 120;
+            const eff = raw.slice(0, 120);
+            const sf = st.toLowerCase(), stf = status.toLowerCase();
+            if (!eff) {
+                const res = PREVIEW_SAMPLE.filter(r => (!sf || r.state.toLowerCase() === sf) && (!stf || r.status.toLowerCase() === stf));
+                return { query: "", mode: "browse", was_truncated: false, total_matches: res.length, results: res, unfiltered_match_count: res.length, unfiltered_states: [], suggestions: [] };
+            }
+            const qn = normStr(eff), qc = coreStr(qn), qt = [...new Set(qc.split(" ").filter(Boolean))], qcin = eff.toUpperCase().replace(/[^A-Z0-9]/g, "");
+            const mf = [], mu = [], nm = [];
+            for (const r of PREVIEW_SAMPLE) {
+                let best = 0, field = "", reason = "";
+                if (qcin.length >= 4 && /\d/.test(qcin)) {
+                    if (qcin === r.company_number) { best = 100; field = "company_number"; reason = "Exact CIN match"; }
+                    else if (r.company_number.includes(qcin)) { best = 95; field = "company_number"; reason = "Partial CIN match"; }
+                    else if (qcin.length >= 8 && dlDist(qcin, r.company_number) <= 2) {
+                        const dist = dlDist(qcin, r.company_number);
+                        best = dist === 1 ? 93 : 85; field = "company_number"; reason = `CIN match (${dist} typo${dist > 1 ? "s" : ""})`;
+                    }
+                }
+                const check = (txt, isOld) => {
+                    if (!txt) return;
+                    const tn = normStr(txt), tc = coreStr(tn), tt = tc.split(" ").filter(Boolean);
+                    const pen = isOld ? 2 : 0, lbl = isOld ? "former name" : "name";
+                    let sc = 0, rs = "";
+                    if (qn === tn) { sc = 100 - pen; rs = `Exact ${lbl} match`; }
+                    else if (qc === tc) { sc = 98.5 - pen; rs = `Exact ${lbl} match`; }
+                    else if (tc.startsWith(qc)) { sc = 94 - pen; rs = `Prefix ${lbl} match`; }
+                    else if (qc.length >= 3 && tc.includes(qc)) { sc = 89 - pen; rs = `Matched in ${lbl}`; }
+                    else if (qt.length && tt.length) {
+                        const sims = qt.map(w => Math.max(...tt.map(t => t.startsWith(w) && w.length >= 3 ? 94 : Math.max(0, (1 - dlDist(w, t) / Math.max(w.length, t.length)) * 100))));
+                        let avg = sims.reduce((a, b) => a + b, 0) / sims.length;
+                        if (sims.length >= 2 && Math.min(...sims) < 55) avg *= 0.72;
+                        sc = Math.max(0, avg * 0.94 - pen);
+                        rs = sc >= 88 ? `Strong ${lbl} match` : `Matched ${lbl} (spelling tolerant)`;
+                    }
+                    if (sc > best) { best = sc; field = isOld ? "old_name" : "name"; reason = rs; }
+                };
+                check(r.name, false); check(r.old_name, true);
+                const ok = (!sf || r.state.toLowerCase() === sf) && (!stf || r.status.toLowerCase() === stf);
+                if (best >= 70) {
+                    const item = { ...r, score: Math.round(best * 10) / 10, match_field: field, match_reason: reason };
+                    mu.push(item); if (ok) mf.push(item);
+                } else if (best >= 48 && ok) nm.push({ score: best, name: r.name });
+            }
+            mf.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+            nm.sort((a, b) => b.score - a.score);
+            return { query: eff, mode: "search", was_truncated: truncated, total_matches: mf.length, results: mf, unfiltered_match_count: mu.length, unfiltered_states: [...new Set(mu.map(x => x.state))].sort(), suggestions: [...new Set(nm.map(x => x.name))].slice(0, 3) };
+        }
+
+        function applySort(list) {
+            const copy = [...list];
+            if (state.sort === "newest") copy.sort((a, b) => (b.incorporated || "").localeCompare(a.incorporated || ""));
+            else if (state.sort === "capital") copy.sort((a, b) => (b.paid_up_capital_inr || 0) - (a.paid_up_capital_inr || 0));
+            return copy;
+        }
+
+        function syncControls() {
+            $("searchInput").value = state.q;
+            $("stateFilter").value = state.st;
+            $("sortSelect").value = state.sort;
+            $("clearBtn").hidden = !state.q;
+            $("examplesBox").hidden = Boolean(state.q);
+            $("resetBtn").hidden = !(state.st || state.status || state.sort !== "relevance");
+            document.querySelectorAll(".pill").forEach(p => p.setAttribute("aria-pressed", String(p.dataset.status === state.status)));
+            renderRecent();
+        }
+
+        async function runSearch() {
+            clearTimeout(state.timer);
+            syncControls();
+            const seq = ++state.seq;
+            $("searchForm").classList.add("busy");
+
+            let data;
+            if (state.liveApi) {
+                const params = new URLSearchParams({ limit: "50" });
+                if (state.q) params.set("q", state.q);
+                if (state.st) params.set("state", state.st);
+                if (state.status) params.set("status", state.status);
+                try {
+                    const res = await fetch("/api/search?" + params);
+                    if (!res.ok) throw new Error(res.status);
+                    data = await res.json();
+                } catch {
+                    state.liveApi = false;
+                    $("connPill").className = "conn-pill preview";
+                    $("connLabel").textContent = `Preview Sample (${PREVIEW_SAMPLE.length})`;
+                    data = previewSearch(state.q, state.st, state.status);
+                }
+            } else {
+                data = previewSearch(state.q, state.st, state.status);
+            }
+
+            if (seq !== state.seq) return;
+            $("searchForm").classList.remove("busy");
+            state.lastData = data;
+            renderResults(data);
+        }
+
+        function renderResults(data) {
+            const sorted = applySort(data.results || []);
+            state.results = sorted;
+            $("longBanner").hidden = !data.was_truncated;
+
+            const filtered = state.st || state.status;
+            if (!sorted.length) {
+                renderNoMatch(data);
+                return;
+            }
+
+            if (data.mode === "browse") {
+                $("resultCount").textContent = filtered ? `${data.total_matches} companies match your filters` : `Showing ${sorted.length} of ${data.total_matches} companies`;
+                $("resultHint").textContent = "Click any company for full dossier & CIN decoder";
+            } else {
+                $("resultCount").textContent = `${data.total_matches} ${data.total_matches === 1 ? "company" : "companies"} found`;
+                $("resultHint").textContent = data.total_matches > 1 ? "Use Compare to inspect lookalike companies side by side" : "Click card to open full company dossier";
+            }
+
+            $("resultsContainer").innerHTML = sorted.map((c, idx) => {
+                const sm = statusMeta(c.status);
+                const isCompared = state.compareMap.has(c.company_number);
+                return `
+          <article class="card ${sm.card}" style="animation-delay:${Math.min(idx * 25, 220)}ms">
+            <div class="card-top">
+              <div class="card-title-col">
+                <h3 class="card-name"><a href="#/company/${encodeURIComponent(c.company_number)}" data-open="${idx}">${highlight(c.name)}</a></h3>
+                <div class="sub-pills">
+                  ${c.old_name ? `<span class="former-pill ${c.match_field === "old_name" ? "matched" : ""}">Formerly: ${highlight(c.old_name)}</span>` : ""}
+                  ${c.match_reason ? `<span class="reason-pill">${esc(c.match_reason)}</span>` : ""}
+                </div>
+              </div>
+              <span class="status-badge ${sm.badge}">${esc(c.status)}</span>
+            </div>
+            <div class="card-bottom">
+              <div>
+                <div class="fact-label">CIN / Company Number</div>
+                <div class="cin-mono">${esc(c.company_number)}</div>
+              </div>
+              <div>
+                <div class="fact-label">State (RoC)</div>
+                <div class="fact-val">${esc(c.state)}</div>
+              </div>
+              <div>
+                <div class="fact-label">Incorporated</div>
+                <div class="fact-val">${esc(fmtDate(c.incorporated))}</div>
+              </div>
+              <div>
+                <div class="fact-label">Paid-Up Capital</div>
+                <div class="fact-val">${esc(c.paid_up_capital_formatted)}</div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="mini-btn" data-copy-cin="${esc(c.company_number)}">Copy CIN</button>
+                <button type="button" class="mini-btn ${isCompared ? "selected" : ""}" data-compare="${idx}">${isCompared ? "Comparing ✓" : "+ Compare"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+            }).join("");
+        }
+
+        function renderNoMatch(data) {
+            const filtered = Boolean(state.st || state.status);
+            const hiddenCount = filtered ? (data.unfiltered_match_count || 0) : 0;
+            $("resultCount").textContent = "0 companies found";
+            $("resultHint").textContent = "";
+
+            let title = `No companies matched “${esc(data.query)}”`;
+            let desc = "We searched current names, former names, and CINs with spelling tolerance.";
+            let actions = "";
+
+            if (hiddenCount > 0) {
+                const places = (data.unfiltered_states || []).slice(0, 3).join(", ");
+                title = "Your active filters are hiding matches";
+                desc = `Found <strong>${hiddenCount}</strong> ${hiddenCount === 1 ? "match" : "matches"} for “${esc(data.query)}”${places ? ` in ${esc(places)}` : ""} outside your selected filters.`;
+                actions = `<button type="button" class="btn-primary" data-act="reset">Show all ${hiddenCount} matches</button>`;
+            } else {
+                actions = (data.suggestions || []).map(s => `<button type="button" class="btn-outline" data-q="${esc(s)}">Did you mean “${esc(s)}”?</button>`).join("");
+                if (filtered) actions += `<button type="button" class="btn-outline" data-act="reset">Clear filters</button>`;
+                if (state.q) actions += `<button type="button" class="btn-primary" data-act="clear">Start a fresh search</button>`;
+            }
+
+            $("resultsContainer").innerHTML = `
+        <div class="panel">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="m20.5 20.5-4.2-4.2" />
+              <path d="M8.5 11h5" />
+            </svg>
+          </div>
+          <h2>${title}</h2>
+          <p>${desc}</p>
+          <div class="panel-actions">${actions}</div>
+          <div class="guide-wrap">
+            <div class="guide-heading">Three easy ways to find a company</div>
+            <div class="guide-grid">
+              <div class="guide-card">
+                <span class="guide-step">1</span>
+                <h3>Use just the brand word</h3>
+                <p>Skip “Private Limited” or “India” and search the core name.</p>
+                <button type="button" class="guide-try" data-q="Bluepeak">Try “Bluepeak” →</button>
+              </div>
+              <div class="guide-card">
+                <span class="guide-step">2</span>
+                <h3>Search a former name</h3>
+                <p>Rebranded companies still appear when you type their old name.</p>
+                <button type="button" class="guide-try" data-q="Everline Foods">Try “Everline Foods” →</button>
+              </div>
+              <div class="guide-card">
+                <span class="guide-step">3</span>
+                <h3>Look up by CIN</h3>
+                <p>Paste the full 21-character CIN or just the final 6 digits.</p>
+                <button type="button" class="guide-try" data-q="100137">Try “100137” →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        /* Compare Tray & Modal */
+        function updateCompareTray() {
+            const n = state.compareMap.size;
+            $("compareTray").hidden = n < 2;
+            $("compareCount").textContent = `${n} companies selected`;
+        }
+
+        function openCompareModal() {
+            const items = [...state.compareMap.values()];
+            if (items.length < 2) return;
+            const rows = [
+                ["Company Name", c => `<strong>${esc(c.name)}</strong>`],
+                ["Status", c => `<span class="status-badge ${statusMeta(c.status).badge}">${esc(c.status)}</span>`],
+                ["CIN", c => `<span class="cin-mono">${esc(c.company_number)}</span>`],
+                ["Former Name", c => esc(c.old_name || "None on record")],
+                ["State (RoC)", c => esc(c.state)],
+                ["Incorporated", c => esc(fmtDate(c.incorporated))],
+                ["Paid-Up Capital", c => `${esc(c.paid_up_capital_formatted)} (₹${Number(c.paid_up_capital_inr).toLocaleString("en-IN")})`],
+            ];
+            $("compareTableWrap").innerHTML = `
+        <table class="compare-table">
+          <tbody>
+            ${rows.map(([label, fn]) => `<tr><th>${label}</th>${items.map(c => `<td>${fn(c)}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+            $("compareModal").hidden = false;
+        }
+
+        /* Company Dossier & 6-Part CIN Decoder */
+        function buildCinDecoder(cin) {
+            const m = /^([LU])(\d{5})([A-Z]{2})(\d{4})([A-Z]{3})(\d{6})$/.exec(String(cin || "").toUpperCase());
+            if (!m) return "";
+            const parts = [
+                [m[1], "Listing", m[1] === "L" ? "Listed on exchange" : "Unlisted company"],
+                [m[2], "NIC Code", "Industry activity code"],
+                [m[3], "RoC State", CIN_STATES[m[3]] || m[3]],
+                [m[4], "Year", `Incorporated in ${m[4]}`],
+                [m[5], "Ownership", CIN_TYPES[m[5]] || m[5]],
+                [m[6], "Serial No.", "RoC registration serial"],
+            ];
+            return `
+        <section class="dossier-box">
+          <h2>CIN Breakdown</h2>
+          <p>Every 21-character Indian CIN encodes six legal facts about the company:</p>
+          <div class="decoder-grid">
+            ${parts.map(([code, lbl, meaning]) => `
+              <div class="cin-seg">
+                <code>${code}</code>
+                <small>${lbl}</small>
+                <strong>${esc(meaning)}</strong>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+        }
+
+        function renderDossier(c) {
+            state.currentCompany = c;
+            saveRecent(c);
+            const sm = statusMeta(c.status);
+            document.title = `${c.name} — FileSure`;
+            $("companyView").innerHTML = `
+        <a class="back-link" href="#top" data-act="back">← Back to search results</a>
+        <section class="dossier-hero">
+          <h1 class="dossier-title">${esc(c.name)}</h1>
+          <span class="status-badge ${sm.badge}">${esc(c.status)}</span>
+          <div class="status-advisory">${esc(sm.note)}</div>
+          <div class="dossier-actions">
+            <button type="button" class="btn-primary" data-act="copy-cin">Copy CIN</button>
+            <button type="button" class="btn-outline" data-act="copy-summary">Copy Full Summary</button>
+            <button type="button" class="btn-outline" data-act="copy-link">Copy Page Link</button>
+          </div>
+        </section>
+        <section class="dossier-box">
+          <h2>Master Registry Record</h2>
+          <p>Key identification fields for due diligence and legal filings.</p>
+          <dl class="record-grid">
+            <div><dt>CIN</dt><dd class="cin-mono">${esc(c.company_number)}</dd></div>
+            <div><dt>Former Name</dt><dd>${esc(c.old_name || "None on record")}</dd></div>
+            <div><dt>State / RoC</dt><dd>${esc(c.state)}</dd></div>
+            <div><dt>Date of Incorporation</dt><dd>${esc(fmtDate(c.incorporated))}</dd></div>
+            <div><dt>Paid-Up Capital</dt><dd>${esc(c.paid_up_capital_formatted)}</dd></div>
+            <div><dt>Exact Capital (INR)</dt><dd>₹${Number(c.paid_up_capital_inr).toLocaleString("en-IN")}</dd></div>
+          </dl>
+        </section>
+        ${buildCinDecoder(c.company_number)}
+      `;
+        }
+
+        async function handleRoute() {
+            const isCompany = location.hash.startsWith("#/company/");
+            $("searchView").hidden = isCompany;
+            $("companyView").hidden = !isCompany;
+            if (!isCompany) {
+                document.title = "FileSure — Indian Company Registry Search";
+                renderRecent();
+                window.scrollTo(0, state.scrollPos);
+                return;
+            }
+            window.scrollTo(0, 0);
+            const cin = decodeURIComponent(location.hash.slice(10));
+            const known = (state.currentCompany && state.currentCompany.company_number === cin)
+                ? state.currentCompany
+                : state.results.find(r => r.company_number === cin) || PREVIEW_SAMPLE.find(r => r.company_number === cin);
+
+            if (known) { renderDossier(known); return; }
+
+            $("companyView").innerHTML = `<div class="panel"><h2>Loading company dossier…</h2></div>`;
+            if (state.liveApi) {
+                try {
+                    const res = await fetch("/api/search?" + new URLSearchParams({ q: cin, limit: "5" }));
+                    const data = await res.json();
+                    const match = (data.results || []).find(r => r.company_number === cin);
+                    if (match) { renderDossier(match); return; }
+                } catch { }
+            }
+            $("companyView").innerHTML = `<div class="panel"><h2>Company not found</h2><p>This link may be incomplete. Return to search and look up the company by name.</p><a class="btn-outline" href="#top" data-act="back">Back to search</a></div>`;
+        }
+
+        /* Events */
+        $("searchInput").addEventListener("input", () => {
+            state.q = $("searchInput").value;
+            $("clearBtn").hidden = !state.q;
+            clearTimeout(state.timer);
+            state.timer = setTimeout(runSearch, 180);
+        });
+
+        $("searchForm").addEventListener("submit", e => {
+            e.preventDefault();
+            state.q = $("searchInput").value;
+            $("searchInput").blur();
+            runSearch();
+        });
+
+        $("clearBtn").addEventListener("click", () => { state.q = ""; runSearch(); $("searchInput").focus(); });
+        $("trimBtn").addEventListener("click", () => { state.q = $("searchInput").value.trim().slice(0, 120); runSearch(); });
+        $("stateFilter").addEventListener("change", () => { state.st = $("stateFilter").value; runSearch(); });
+        $("sortSelect").addEventListener("change", () => { state.sort = $("sortSelect").value; syncControls(); if (state.lastData) renderResults(state.lastData); });
+        $("resetBtn").addEventListener("click", () => { state.st = ""; state.status = ""; state.sort = "relevance"; runSearch(); });
+
+        $("brandHome").addEventListener("click", e => {
+            e.preventDefault();
+            state.q = ""; state.st = ""; state.status = ""; state.sort = "relevance"; state.scrollPos = 0;
+            location.hash = "";
+            handleRoute();
+            runSearch();
+        });
+
+        $("openCompareBtn").addEventListener("click", openCompareModal);
+        $("closeCompareBtn").addEventListener("click", () => { $("compareModal").hidden = true; });
+        $("compareModal").addEventListener("click", e => { if (e.target === $("compareModal")) $("compareModal").hidden = true; });
+        $("clearCompareBtn").addEventListener("click", () => {
+            state.compareMap.clear();
+            updateCompareTray();
+            if (state.lastData) renderResults(state.lastData);
+        });
+
+        document.addEventListener("click", e => {
+            const el = e.target.closest("[data-q],[data-status],[data-copy-cin],[data-compare],[data-open],[data-act]");
+            if (!el) return;
+            const d = el.dataset;
+            if (d.q !== undefined) { state.q = d.q; runSearch(); return; }
+            if (d.status !== undefined) { state.status = d.status; runSearch(); return; }
+            if (d.copyCin !== undefined) { e.stopPropagation(); copyText(d.copyCin, "CIN"); return; }
+            if (d.compare !== undefined) {
+                e.stopPropagation();
+                const c = state.results[Number(d.compare)];
+                if (!c) return;
+                if (state.compareMap.has(c.company_number)) state.compareMap.delete(c.company_number);
+                else if (state.compareMap.size >= 3) { showToast("You can compare up to 3 companies"); return; }
+                else state.compareMap.set(c.company_number, c);
+                updateCompareTray();
+                if (state.lastData) renderResults(state.lastData);
+                return;
+            }
+            if (d.open !== undefined) {
+                state.currentCompany = state.results[Number(d.open)];
+                state.scrollPos = window.scrollY;
+                state.fromList = true;
+                return;
+            }
+            if (d.act === "reset") { state.st = ""; state.status = ""; runSearch(); }
+            if (d.act === "clear") { state.q = ""; runSearch(); $("searchInput").focus(); }
+            if (d.act === "back") {
+                e.preventDefault();
+                if (state.fromList) { state.fromList = false; history.back(); }
+                else { location.hash = ""; handleRoute(); }
+            }
+            const c = state.currentCompany;
+            if (!c) return;
+            if (d.act === "copy-cin") copyText(c.company_number, "CIN");
+            if (d.act === "copy-link") copyText(location.href, "Page link");
+            if (d.act === "copy-summary") {
+                copyText([
+                    `Company: ${c.name}`,
+                    c.old_name ? `Formerly: ${c.old_name}` : null,
+                    `CIN: ${c.company_number}`,
+                    `Status: ${c.status}`,
+                    `State: ${c.state}`,
+                    `Incorporated: ${fmtDate(c.incorporated)}`,
+                    `Paid-Up Capital: ${c.paid_up_capital_formatted}`,
+                ].filter(Boolean).join("\n"), "Company summary");
+            }
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "/" && !$("searchView").hidden && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+                e.preventDefault();
+                $("searchInput").focus();
+            } else if (e.key === "Escape") {
+                if (!$("compareModal").hidden) $("compareModal").hidden = true;
+                else if (document.activeElement === $("searchInput") && state.q) { state.q = ""; runSearch(); }
+            }
+        });
+
+        window.addEventListener("hashchange", handleRoute);
+
+        async function init() {
+            $("resultsContainer").innerHTML = `<div class="skel"></div><div class="skel"></div><div class="skel"></div>`;
+            let states = [], statuses = [];
+            try {
+                const res = await fetch("/api/filters");
+                if (!res.ok) throw new Error(res.status);
+                const f = await res.json();
+                state.liveApi = true;
+                states = f.states || [];
+                statuses = f.statuses || [];
+                $("connPill").className = "conn-pill";
+                $("connLabel").textContent = `Live · ${f.total_companies} companies`;
+            } catch {
+                state.liveApi = false;
+                states = [...new Set(PREVIEW_SAMPLE.map(r => r.state))].sort();
+                statuses = ["Active", "Amalgamated", "Under Liquidation", "Strike Off"];
+                $("connPill").className = "conn-pill preview";
+                $("connLabel").textContent = `Preview Sample (${PREVIEW_SAMPLE.length})`;
+            }
+
+            $("stateFilter").innerHTML = `<option value="">All States</option>` + states.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+            $("statusPills").innerHTML = ["", ...statuses].map(s => `<button type="button" class="pill" data-status="${esc(s)}" aria-pressed="${s === ""}">${esc(s || "All Statuses")}</button>`).join("");
+            handleRoute();
+            await runSearch();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
