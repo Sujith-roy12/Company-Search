@@ -1,7 +1,7 @@
 # Gemini Chat Export — FileSure Company Search
 
 - **Source:** https://share.gemini.google/QGSwy63YgGZ4
-- **Exported to:** `ai-chats/gemini-company-search-chat.md`
+
 
 ---
 
